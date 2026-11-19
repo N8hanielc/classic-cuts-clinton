@@ -143,6 +143,28 @@ footer{padding:60px var(--pad) 120px;text-align:center;border-top:1px solid var(
 footer .wordmark{font-size:clamp(48px,11vw,170px);margin-bottom:22px}
 footer p{color:var(--muted);font-size:14px}
 
+
+/* REVIEWS */
+.reviews-block{margin-top:clamp(64px,9vw,110px)}
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.rev-head .h2{margin-bottom:0}
+.rev-score{display:flex;align-items:center;gap:14px}
+.rev-score b{font-family:var(--display);font-size:clamp(44px,5vw,64px);line-height:1}
+.rev-score small{display:block;color:var(--muted);font-size:14px}
+.stars{color:var(--red);letter-spacing:2px;font-size:18px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px)}
+.rev{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.rev p{font-size:17px;line-height:1.5;color:#e8e8e8;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.rev .who{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.rev .who img{width:36px;height:36px;border-radius:50%}
+.rev .who b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:13px;letter-spacing:.04em;display:block}
+.rev .who span{font-size:13px;color:var(--muted)}
+.rev-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:14px}
+.reviews-block[hidden]{display:none}
+.reviews-block.fallback .reviews,.reviews-block.fallback .rev-score{display:none}
+@media (max-width:1000px){.reviews{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.reviews{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none}.reviews::-webkit-scrollbar{display:none}.rev{flex:0 0 84%;scroll-snap-align:start;border-radius:22px;padding:22px}}
+
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
@@ -271,6 +293,19 @@ html,body{overflow-x:hidden}
       </div>
       <p class="note">Appointments by phone: call (301) 868-1771. Confirm current prices when you call.</p>
 
+
+      <div class="reviews-block fallback" id="reviewsBlock">
+        <div class="rev-head reveal">
+          <h2 class="display h2">What <span class="outline">Clients Say</span></h2>
+          <div class="rev-score" id="revScore"></div>
+        </div>
+        <div class="reviews" id="reviews"></div>
+        <div class="rev-foot">
+          <span id="revAttr">Reviews from Google</span>
+          <a class="btn" id="revLink" href="https://www.google.com/maps/search/?api=1&query=Classic+Cuts+Barber+Shop+7934+Old+Branch+Ave+Clinton+MD+20735" target="_blank" rel="noopener">See all reviews on Google →</a>
+        </div>
+      </div>
+
       <div class="team-block">
         <h2 class="display h2 reveal">Our <span class="outline">Team</span></h2>
         <div class="team reveal">
@@ -361,6 +396,23 @@ function fit(){document.querySelectorAll('.wordmark.fit').forEach(function(w){
   w.style.fontSize=Math.min(stacked?400:170,Math.floor(100*w.clientWidth/widest*0.97))+'px';
 })}
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+// live Google reviews
+(function(){
+  var block=document.getElementById('reviewsBlock');
+  var esc=function(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML};
+  var stars=function(n){n=Math.round(n||0);return '★★★★★'.slice(0,n)+'<span style="opacity:.25">'+'★★★★★'.slice(0,5-n)+'</span>'};
+  fetch('/api/reviews').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var list=(d.reviews||[]).filter(function(v){return v.rating>=4}).slice(0,3);
+    if(!list.length)list=(d.reviews||[]).slice(0,3);
+    if(!list.length)return;
+    document.getElementById('reviews').innerHTML=list.map(function(v){
+      var name=v.authorUrl?'<a href="'+esc(v.authorUrl)+'" target="_blank" rel="noopener">'+esc(v.author)+'</a>':esc(v.author);
+      return '<article class="rev"><span class="stars">'+stars(v.rating)+'</span><p>'+esc(v.text)+'</p><div class="who">'+(v.photo?'<img src="'+esc(v.photo)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<div><b>'+name+'</b><span>'+esc(v.when)+' · Google</span></div></div></article>'}).join('');
+    if(d.rating)document.getElementById('revScore').innerHTML='<b>'+d.rating.toFixed(1)+'</b><div><span class="stars">'+stars(d.rating)+'</span><small>'+(d.count||'')+' Google reviews</small></div>';
+    if(d.url)document.getElementById('revLink').href=d.url;
+    block.classList.remove('fallback');
+  }).catch(function(){});
+})();
 // reveal on scroll
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.01,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
