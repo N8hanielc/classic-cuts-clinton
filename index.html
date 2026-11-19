@@ -11,12 +11,13 @@
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff) format('woff');font-weight:400 900;font-display:swap}
 :root{
   --black:#000; --ink:#0b0b0b; --panel:#141414; --line:#2a2a2a;
   --white:#fff; --muted:#bdbdbd; --red:#e8272e;
-  --display:'Archivo',Impact,sans-serif; --serif:'Playfair Display',Georgia,serif; --script:'Pinyon Script',cursive;
+  --display:'Archivo Black','Arial Black',Impact,sans-serif; --serif:'Playfair Display',Georgia,serif; --script:'Pinyon Script',cursive;
   --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -48,6 +49,12 @@ a{color:inherit;text-decoration:none}
 .hours{justify-self:end;text-align:center;font-size:clamp(16px,1.6vw,22px)}
 .hours h3{font-weight:600;font-size:clamp(26px,2.6vw,36px);display:inline-block;border-bottom:1.5px solid var(--white);padding:0 14px;margin-bottom:8px;line-height:1.15}
 .hours li{list-style:none;line-height:1.9}
+.open-now{font-size:15px;margin-bottom:14px;color:var(--muted)}
+.open-now b{color:var(--white);font-weight:600}
+.open-now .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ecf6e;margin-right:8px;vertical-align:middle}
+.open-now .dot.closed{background:var(--red)}
+.open-now .more{font-size:13px;color:var(--muted);display:none}
+@media (max-width:760px){.open-now .more{display:inline}}
 .hours li.today{color:var(--red)}
 .hero .wordmark{font-size:clamp(54px,12.4vw,190px);text-align:center;white-space:nowrap}
 .hero .nav{margin-top:18px}
@@ -146,23 +153,48 @@ footer p{color:var(--muted);font-size:14px}
   .services{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:760px){
-  body{font-size:17px}
-  .hero-mid{grid-template-columns:1fr;gap:34px;padding:5vh 0}
-  .hours{justify-self:center;order:-1}
-  .hero-about{max-width:none;text-align:center}
+  body{font-size:17px;padding-bottom:64px}
   .about-grid,.work,.contact,.team{grid-template-columns:1fr}
   .about-photo{position:static;aspect-ratio:4/5}
   .services{grid-template-columns:repeat(2,1fr)}
-  .svc{aspect-ratio:auto;min-height:190px}
-  .svc.book{grid-column:span 2;min-height:140px}
+  .svc{aspect-ratio:auto;min-height:170px;border-radius:22px;padding:18px}
+  .svc.book{grid-column:span 2;min-height:120px}
   .social-row{grid-template-columns:1fr}
-  .social{border-right:0;border-bottom:1px solid var(--line)}
+  .social{border-right:0;border-bottom:1px solid var(--line);padding:28px var(--pad)}
   .social:last-child{border-bottom:0}
   .outline{-webkit-text-stroke:1px var(--white)}
-  .hero .wordmark{white-space:normal;font-size:20vw;line-height:.86}
-  .hero .tag{font-size:13vw}
-  .hours{font-size:15px}
-  footer .wordmark{font-size:16vw}
+  .member{min-height:300px;border-radius:22px}
+  footer{padding-bottom:100px}
+
+  /* hero: one screen, wordmark first */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:22px 20px 92px;gap:20px}
+  .hero::before{background-position:62% center}
+  .hero::after{background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.15) 35%,rgba(0,0,0,.85) 72%)}
+  .hero .tag{order:1;font-size:clamp(34px,10.5vw,48px);line-height:1.05;margin:4px 0 0}
+  .hero-mid{order:3;display:block;padding:0}
+  .hero-about{display:none}
+  .hours{text-align:left;font-size:15px;justify-self:stretch;width:100%}
+  .hours h3,.hours ul{display:none}
+  .hours.open h3,.hours.open ul{display:block}
+  .hours.open h3{font-size:20px;padding:0;margin:14px 0 4px;border:0}
+  .hours li{line-height:1.7}
+  .open-now{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:rgba(0,0,0,.55);width:100%;justify-content:space-between}
+  .hero > div:last-child{order:2;margin-top:auto}
+  .hero-mid{margin-top:-6px}
+  .hero .wordmark{white-space:normal;line-height:.86;text-align:left}
+  .hero .wordmark span{display:block}
+  .hero-nav{display:none}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .btn{justify-content:center;padding:15px 10px;font-size:13px}
+  .dock{transform:none;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+  .dock .nav{flex-wrap:nowrap;overflow-x:auto;justify-content:space-around;gap:0;scrollbar-width:none;padding:0 6px}
+  .dock .nav::-webkit-scrollbar{display:none}
+  .dock .nav a{font-size:12px;padding:6px 8px;white-space:nowrap}
+  .banner{height:120px}
+  .banner .script{font-size:clamp(30px,9vw,44px)}
+  .stats{gap:22px}
+  .stat{flex:1 1 40%}
+  footer .wordmark{font-size:15vw}
 }
 html,body{overflow-x:hidden}
 </style>
@@ -174,6 +206,7 @@ html,body{overflow-x:hidden}
   <div class="hero-mid">
     <p class="hero-about">Classic Cuts is a community driven barbershop in Clinton, MD, known for its welcoming atmosphere, quality service, and commitment to serving people from all walks of life.</p>
     <div class="hours">
+      <p class="open-now" id="openNow"></p>
       <h3>Hours</h3>
       <ul id="hours">
         <li data-d="1">Monday: 8:00 AM - 5:00 PM</li>
@@ -185,8 +218,8 @@ html,body{overflow-x:hidden}
     </div>
   </div>
   <div>
-    <div class="display wordmark">Classic Cuts</div>
-    <nav class="nav" aria-label="Main">
+    <div class="display wordmark fit"><span>Classic</span> <span>Cuts</span></div>
+    <nav class="nav hero-nav" aria-label="Main">
       <a href="#shop">Shop</a><a href="#work">Work</a><a href="#service">Service</a><a href="#socials">Socials</a><a href="#contact">Contact</a>
     </nav>
     <div class="cta-row">
@@ -309,8 +342,27 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 // highlight today's hours
 var d=new Date().getDay();
 document.querySelectorAll('#hours li').forEach(function(li){if(li.dataset.d.split(',').indexOf(String(d))>-1)li.classList.add('today')});
+// open now (shop time = America/New_York)
+(function(){
+  var close={0:17,1:17,2:19,3:19,4:19,5:19,6:17};
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'}));
+  var day=now.getDay(),hr=now.getHours()+now.getMinutes()/60,c=close[day];
+  var open=hr>=8&&hr<c, fmt=function(x){return (x>12?x-12:x)+' PM'};
+  var el=document.getElementById('openNow');
+  el.innerHTML='<span><span class="dot'+(open?'':' closed')+'"></span><b>'+(open?'Open now':'Closed now')+'</b> · '+(open?'until '+fmt(c):(hr<8?'opens 8 AM':'opens 8 AM tomorrow'))+'</span><span class="more">Hours ▾</span>';
+  el.addEventListener('click',function(){var h=el.parentNode;h.classList.toggle('open');el.querySelector('.more').textContent=h.classList.contains('open')?'Hide ▴':'Hours ▾'});
+})();
+// fit wordmark to width
+function fit(){document.querySelectorAll('.wordmark.fit').forEach(function(w){
+  var spans=w.querySelectorAll('span'),stacked=getComputedStyle(spans[0]).display==='block';
+  w.style.fontSize='100px';
+  var tw=function(n){var r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect().width};
+  var widest=stacked?Math.max.apply(null,[].map.call(spans,tw)):tw(w);
+  w.style.fontSize=Math.min(stacked?400:170,Math.floor(100*w.clientWidth/widest*0.97))+'px';
+})}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 // reveal on scroll
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.01,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 // dock nav after hero + active section
 var hero=document.getElementById('top'),dock=document.getElementById('dock');
