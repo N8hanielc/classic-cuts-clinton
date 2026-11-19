@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Cuts Barbershop | Clinton, MD</title>
+<meta name="description" content="Classic Cuts is a community-driven barbershop in Clinton, MD. Haircuts, beard trims and shaves at 7934 Old Branch Ave. Book online.">
+<meta property="og:title" content="Classic Cuts Barbershop | Clinton, MD">
+<meta property="og:description" content="Serving the community for over 20 years. 7934 Old Branch Ave, Clinton, MD.">
+<meta property="og:image" content="/img/storefront.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --ink:#0b0b0b; --panel:#141414; --line:#2a2a2a;
+  --white:#fff; --muted:#bdbdbd; --red:#e8272e;
+  --display:'Archivo',Impact,sans-serif; --serif:'Playfair Display',Georgia,serif; --script:'Pinyon Script',cursive;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--serif);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.display{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}
+.outline{color:transparent;-webkit-text-stroke:1.5px var(--white)}
+.script{font-family:var(--script);color:var(--red);font-weight:400;line-height:1}
+
+/* NAV */
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2.6vw,34px)}
+.nav a{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(14px,2.2vw,30px);text-transform:uppercase;position:relative;padding:4px 0}
+.nav a::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px var(--pad);background:linear-gradient(to top,rgba(0,0,0,.96) 55%,rgba(0,0,0,0));transform:translateY(110%);transition:transform .35s ease}
+.dock.show{transform:none}
+.dock .nav a{font-size:clamp(13px,1.6vw,22px)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(28px,6vh,72px) var(--pad) 40px;overflow:hidden;isolation:isolate}
+.hero::before{content:'';position:absolute;inset:0;z-index:-2;background:url(img/storefront.jpg) center/cover no-repeat;transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 60% 40%,rgba(0,0,0,.35),rgba(0,0,0,.85) 70%),linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,.9))}
+@keyframes drift{to{transform:scale(1.14) translate(-2%,1%)}}
+.hero .tag{font-size:clamp(44px,7.6vw,112px);text-align:center;margin-top:1vh}
+.hero-mid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:4vh 0}
+.hero-about{max-width:400px;align-self:end;font-size:clamp(17px,1.6vw,22px);line-height:1.45}
+.hours{justify-self:end;text-align:center;font-size:clamp(16px,1.6vw,22px)}
+.hours h3{font-weight:600;font-size:clamp(26px,2.6vw,36px);display:inline-block;border-bottom:1.5px solid var(--white);padding:0 14px;margin-bottom:8px;line-height:1.15}
+.hours li{list-style:none;line-height:1.9}
+.hours li.today{color:var(--red)}
+.hero .wordmark{font-size:clamp(54px,12.4vw,190px);text-align:center;white-space:nowrap}
+.hero .nav{margin-top:18px}
+.cta-row{display:flex;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:15px 26px;border:1.5px solid var(--white);transition:background .2s,color .2s,border-color .2s}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+
+/* BANNER */
+.banner{height:clamp(150px,20vw,220px);position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.banner::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.7)),url(img/storefront.jpg) center 70%/cover}
+.banner .script{font-size:clamp(40px,7vw,100px);text-align:center;padding:0 var(--pad)}
+
+/* SECTIONS */
+section{padding:clamp(64px,10vw,120px) var(--pad)}
+.h2{font-size:clamp(38px,6.4vw,88px);margin-bottom:clamp(28px,4vw,48px)}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.about-photo{border-radius:28px;overflow:hidden;aspect-ratio:340/560;position:sticky;top:40px}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-copy p{margin-bottom:26px;font-size:clamp(17px,1.5vw,20px)}
+.about-copy .indent{padding-left:clamp(0px,7vw,88px);color:#e6e6e6}
+.stats{display:flex;gap:clamp(24px,5vw,64px);border-top:1px solid var(--line);padding-top:28px;margin-top:10px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(40px,5vw,64px);line-height:1}
+.stat span{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:var(--display);font-stretch:125%;font-weight:800}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,2vw,28px)}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:28px;aspect-ratio:1;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s}
+.svc:hover{transform:translateY(-6px);border-color:var(--red)}
+.svc .num{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.1em}
+.svc h3{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(15px,1.5vw,21px);line-height:1.05}
+.svc .meta{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+.svc .price{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(24px,2.4vw,34px)}
+.svc .time{font-size:14px;color:var(--muted);font-style:italic}
+.svc.book{background:var(--red);border-color:var(--red)}
+.svc.book .num{color:rgba(255,255,255,.8)}
+.svc.book .arrow{font-size:clamp(34px,3.5vw,48px);line-height:1;align-self:flex-end;transition:transform .25s}
+.svc.book:hover .arrow{transform:translateX(6px)}
+.note{color:var(--muted);font-size:14px;margin-top:18px;font-style:italic}
+
+/* TEAM */
+.team-block{margin-top:clamp(64px,9vw,110px)}
+.team{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(12px,2vw,28px)}
+.member{border-radius:28px;overflow:hidden;min-height:360px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,3vw,36px);isolation:isolate;border:1px solid var(--line)}
+.member.owner::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.95) 25%,rgba(0,0,0,.3)),url(img/storefront.jpg) 85% center/cover}
+.member .role{font-family:var(--display);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:8px}
+.member h3{font-size:clamp(34px,4.2vw,58px);margin-bottom:12px}
+.member p{color:#ddd;max-width:46ch;font-size:16px}
+.member.join{background:var(--panel)}
+.member.join .script{font-size:clamp(44px,5vw,70px);margin-bottom:10px}
+.member.join .btn{margin-top:22px;align-self:flex-start}
+
+/* WORK */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.work-img{border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:640px}
+.work-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work-img:hover img{transform:scale(1.04)}
+.work-copy .script{font-size:clamp(40px,4.4vw,64px);margin-bottom:16px}
+.work-copy p{color:#ddd;margin-bottom:26px;max-width:42ch}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px;font-family:var(--display);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+
+/* SOCIALS */
+.socials{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.social-row{display:grid;grid-template-columns:repeat(3,1fr)}
+.social{padding:clamp(36px,6vw,70px) var(--pad);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:background .25s}
+.social:last-child{border-right:0}
+.social:hover{background:var(--panel)}
+.social small{font-family:var(--display);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.social strong{font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(24px,3vw,40px);line-height:1}
+.social em{color:var(--red)}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,64px)}
+.contact dl{display:grid;gap:26px}
+.contact dt{font-family:var(--display);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.14em;color:var(--red);margin-bottom:4px}
+.contact dd{font-size:clamp(20px,2vw,26px)}
+.contact dd a:hover{color:var(--red)}
+.map{border-radius:28px;overflow:hidden;min-height:380px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+
+footer{padding:60px var(--pad) 120px;text-align:center;border-top:1px solid var(--line)}
+footer .wordmark{font-size:clamp(48px,11vw,170px);margin-bottom:22px}
+footer p{color:var(--muted);font-size:14px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero::before{animation:none}html{scroll-behavior:auto}}
+
+/* RESPONSIVE */
+@media (max-width:1000px){
+  .services{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  .hero-mid{grid-template-columns:1fr;gap:34px;padding:5vh 0}
+  .hours{justify-self:center;order:-1}
+  .hero-about{max-width:none;text-align:center}
+  .about-grid,.work,.contact,.team{grid-template-columns:1fr}
+  .about-photo{position:static;aspect-ratio:4/5}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .svc{aspect-ratio:auto;min-height:190px}
+  .svc.book{grid-column:span 2;min-height:140px}
+  .social-row{grid-template-columns:1fr}
+  .social{border-right:0;border-bottom:1px solid var(--line)}
+  .social:last-child{border-bottom:0}
+  .outline{-webkit-text-stroke:1px var(--white)}
+  .hero .wordmark{white-space:normal;font-size:20vw;line-height:.86}
+  .hero .tag{font-size:13vw}
+  .hours{font-size:15px}
+  footer .wordmark{font-size:16vw}
+}
+html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <h1 class="script tag">Serving the community for over 20 years</h1>
+  <div class="hero-mid">
+    <p class="hero-about">Classic Cuts is a community driven barbershop in Clinton, MD, known for its welcoming atmosphere, quality service, and commitment to serving people from all walks of life.</p>
+    <div class="hours">
+      <h3>Hours</h3>
+      <ul id="hours">
+        <li data-d="1">Monday: 8:00 AM - 5:00 PM</li>
+        <li data-d="2,3,4">Tuesday - Thursday: 8:00 AM - 7:00 PM</li>
+        <li data-d="5">Friday: 8:00 AM - 7:00 PM</li>
+        <li data-d="6">Saturday: 8:00 AM - 5:00 PM</li>
+        <li data-d="0">Sunday: 8:00 AM - 5:00 PM</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="display wordmark">Classic Cuts</div>
+    <nav class="nav" aria-label="Main">
+      <a href="#shop">Shop</a><a href="#work">Work</a><a href="#service">Service</a><a href="#socials">Socials</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="cta-row">
+      <a class="btn red" href="https://booksy.com/en-us/580899_classic-cuts-barber-shop_barber-shop_22820_clinton" target="_blank" rel="noopener">Book a cut →</a>
+      <a class="btn" href="tel:+13018681771">(301) 868-1771</a>
+    </div>
+  </div>
+</header>
+
+<div class="dock" id="dock">
+  <nav class="nav" aria-label="Sections">
+    <a href="#shop">Shop</a><a href="#work">Work</a><a href="#service">Service</a><a href="#socials">Socials</a><a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<main>
+  <div class="banner"><p class="script">Serving the community for over 20 years</p></div>
+
+  <!-- SHOP / ABOUT -->
+  <section id="shop">
+    <div class="wrap">
+      <h2 class="display h2 reveal">About <span class="outline">Classic Cuts</span></h2>
+      <div class="about-grid">
+        <div class="about-photo reveal"><img src="img/cut.jpg" alt="Fresh taper with textured top, cut at Classic Cuts" loading="lazy"></div>
+        <div class="about-copy reveal">
+          <p>Founded in 1986 as Clinton’s first barbershop, Classic Cuts became a trusted community staple, known for quality services, family-friendly atmosphere, and ongoing support through outreach, events, and mentorship.</p>
+          <p class="indent">Jaffa Graves, Owner and Master Barber, brings over 27 years of professional experience and began cutting hair at a young age in North Carolina. Raised in a family of artists and barbers, he developed his passion early, learning from his father and continuing a legacy of community-centered barbering.</p>
+          <p class="indent">As a business owner, Jaffa has built multiple barbershops, salons, and spaces for entrepreneurs including barbers, stylists, and wellness professionals. His mission is to create a welcoming environment while helping others grow, succeed, and provide quality services to the community.</p>
+          <div class="stats">
+            <div class="stat"><b>1986</b><span>Clinton’s first shop</span></div>
+            <div class="stat"><b>27+</b><span>Years behind the chair</span></div>
+            <div class="stat"><b>7</b><span>Days a week</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES + TEAM -->
+  <section id="service" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="display h2 reveal">Our <span class="outline">Services</span></h2>
+      <div class="services reveal">
+        <div class="svc"><span class="num">01</span><div><h3>Haircut</h3><div class="meta"><span class="price">$35</span><span class="time">30 min</span></div></div></div>
+        <div class="svc"><span class="num">02</span><div><h3>Haircut &amp; Beard</h3><div class="meta"><span class="price">$45</span><span class="time">40 min</span></div></div></div>
+        <div class="svc"><span class="num">03</span><div><h3>Beard Trim</h3><div class="meta"><span class="price">$15</span><span class="time">15 min</span></div></div></div>
+        <div class="svc"><span class="num">04</span><div><h3>Shave</h3><div class="meta"><span class="price">$15</span><span class="time">20 min</span></div></div></div>
+        <a class="svc book" href="https://booksy.com/en-us/580899_classic-cuts-barber-shop_barber-shop_22820_clinton" target="_blank" rel="noopener"><span class="num">05</span><h3>Book your chair online</h3><span class="arrow">→</span></a>
+      </div>
+      <p class="note">Walk-ins welcome. Prices and times as listed on Booksy; confirm in-shop.</p>
+
+      <div class="team-block">
+        <h2 class="display h2 reveal">Our <span class="outline">Team</span></h2>
+        <div class="team reveal">
+          <article class="member owner">
+            <span class="role">Owner · Master Barber</span>
+            <h3 class="display">Jaffa Graves</h3>
+            <p>27+ years of experience, a family legacy of barbering, and a shop built around the community it serves.</p>
+          </article>
+          <article class="member join">
+            <span class="script">Your chair</span>
+            <h3 class="display" style="font-size:clamp(26px,3vw,40px)">is waiting</h3>
+            <p>Classic Cuts makes room for barbers, stylists and wellness pros building their own business. Ask about joining the team.</p>
+            <a class="btn" href="tel:+13018681771">Call the shop</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" style="background:var(--ink)">
+    <div class="wrap work">
+      <div class="work-img reveal"><img src="img/cut.jpg" alt="Taper fade with curly top by Classic Cuts" loading="lazy"></div>
+      <div class="work-copy reveal">
+        <h2 class="display h2" style="margin-bottom:14px">The <span class="outline">Work</span></h2>
+        <p class="script">Clean every time.</p>
+        <p>Fades, tapers, shape-ups, beard work and line designs. From first cuts to Sunday-best, every client leaves the chair sharp.</p>
+        <div class="tags"><span>Fades</span><span>Tapers</span><span>Shape-ups</span><span>Line designs</span><span>Beards</span><span>Kids</span></div>
+        <a class="btn red" href="https://booksy.com/en-us/580899_classic-cuts-barber-shop_barber-shop_22820_clinton" target="_blank" rel="noopener">See more on Booksy →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIALS -->
+  <section id="socials" class="socials">
+    <div class="social-row">
+      <a class="social" href="https://booksy.com/en-us/580899_classic-cuts-barber-shop_barber-shop_22820_clinton" target="_blank" rel="noopener"><small>Book &amp; reviews</small><strong>Booksy <em>→</em></strong></a>
+      <a class="social" href="https://www.google.com/maps/search/?api=1&query=Classic+Cuts+Barber+Shop+7934+Old+Branch+Ave+Clinton+MD+20735" target="_blank" rel="noopener"><small>Leave a review</small><strong>Google <em>→</em></strong></a>
+      <a class="social" href="https://www.yelp.com/search?find_desc=Classic+Cuts+Barber+Shop&find_loc=Clinton%2C+MD" target="_blank" rel="noopener"><small>Read what folks say</small><strong>Yelp <em>→</em></strong></a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="display h2 reveal">Pull <span class="outline">Up</span></h2>
+      <div class="contact">
+        <dl class="reveal">
+          <div><dt>Address</dt><dd><a href="https://www.google.com/maps/dir/?api=1&destination=7934+Old+Branch+Ave+Clinton+MD+20735" target="_blank" rel="noopener">7934 Old Branch Ave<br>Clinton, MD 20735</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+13018681771">(301) 868-1771</a></dd></div>
+          <div><dt>Hours</dt><dd style="font-size:18px">Mon, Sat &amp; Sun · 8 AM – 5 PM<br>Tue – Fri · 8 AM – 7 PM</dd></div>
+          <div><a class="btn red" href="https://booksy.com/en-us/580899_classic-cuts-barber-shop_barber-shop_22820_clinton" target="_blank" rel="noopener">Book a cut →</a></div>
+        </dl>
+        <div class="map reveal">
+          <iframe title="Map to Classic Cuts" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=7934%20Old%20Branch%20Ave%2C%20Clinton%2C%20MD%2020735&z=15&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="display wordmark"><span class="outline">Classic</span> Cuts</div>
+  <p>© <span id="yr"></span> Classic Cuts Barbershop · Clinton, MD · Site by Lamont Digital</p>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// highlight today's hours
+var d=new Date().getDay();
+document.querySelectorAll('#hours li').forEach(function(li){if(li.dataset.d.split(',').indexOf(String(d))>-1)li.classList.add('today')});
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// dock nav after hero + active section
+var hero=document.getElementById('top'),dock=document.getElementById('dock');
+new IntersectionObserver(function(es){dock.classList.toggle('show',!es[0].isIntersecting)},{threshold:.05}).observe(hero);
+var links=dock.querySelectorAll('a');
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+['shop','service','work','socials','contact'].forEach(function(id){so.observe(document.getElementById(id))});
+</script>
+</body>
+</html>
