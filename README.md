@@ -1,9 +1,20 @@
 # Classic Cuts Barbershop
 
-Static site for Classic Cuts, 7934 Old Branch Ave, Clinton, MD. No build step — deploys as-is on Vercel.
+Website for Classic Cuts, a barbershop in Clinton, MD that has served its community for over 20 years. Built as a client project for Lamont Digital.
 
-- `index.html` — all markup, styles and script
-- `img/` — photos (swap in originals from the shop when available)
+**Live:** [classic-cuts-clinton.vercel.app](https://classic-cuts-clinton.vercel.app)
 
-## Google reviews
-`api/reviews.js` pulls live reviews from the Places API (New). Set `GOOGLE_MAPS_API_KEY` in Vercel env vars (optional: `GOOGLE_PLACE_ID`). Responses are cached 12h at the edge. Without a key the section shows a "See all reviews on Google" link only.
+## Features
+
+- Mobile-first layout with a one-screen hero, live "open now" status and a fixed bottom nav
+- Services, team, gallery and contact sections, with tap-to-call booking
+- Live Google reviews pulled from the Places API through a serverless function, cached at the edge for 12 hours
+- Self-hosted display font and optimized images
+
+## Stack
+
+HTML · CSS · JavaScript · Vercel serverless functions · Google Places API
+
+## Setup
+
+Set `GOOGLE_MAPS_API_KEY` (and optionally `GOOGLE_PLACE_ID`) in Vercel. Without a key, the reviews section links to Google instead.
